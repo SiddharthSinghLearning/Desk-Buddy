@@ -1,0 +1,4 @@
+#pragma once
+
+#define OPENWEATHER_API_KEY "YOUR_OPENWEATHER_API_KEY"
+#define WEATHER_CITY "YourCity"
