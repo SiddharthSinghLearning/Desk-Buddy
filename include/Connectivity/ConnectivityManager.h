@@ -8,7 +8,7 @@
 #include "Connectivity/TimeManager.h"
 #include "Connectivity/WeatherManager.h"
 
-#include "Core/MonsterState.h"
+#include "Core/DeskBuddyState.h"
 
 #include "Notification/PhoneNotification.h"
 
@@ -24,7 +24,7 @@ public:
     void update();
 
     void updateState(
-        const MonsterState& state);
+        const DeskBuddyState& state);
 
     bool hasPendingNotification() const;
 

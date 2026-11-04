@@ -61,7 +61,7 @@ void ConnectivityManager::update()
 // --------------------------------------------------
 
 void ConnectivityManager::updateState(
-    const MonsterState& state)
+    const DeskBuddyState& state)
 {
     m_bleManager.updateState(
         state);

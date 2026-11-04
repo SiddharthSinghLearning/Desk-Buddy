@@ -16,7 +16,7 @@
 
 #include "Core/PreferencesManager.h"
 #include "Core/IdentityManager.h"
-#include "Core/MonsterState.h"
+#include "Core/DeskBuddyState.h"
 
 #include "Connectivity/ConnectivityManager.h"
 
@@ -62,7 +62,7 @@ TouchManager touchManager(4);
 
 MoodSystem moodSystem;
 
-MonsterState monsterState;
+DeskBuddyState deskBuddyState;
 
 ConnectivityManager connectivityManager;
 
@@ -71,7 +71,7 @@ HapticManager hapticManager(5);
 InteractionManager interactionManager(
     moodSystem,
     emotionManager,
-    monsterState,
+    deskBuddyState,
     connectivityManager,
     hapticManager);
 
@@ -114,7 +114,7 @@ void setup()
     Serial.begin(115200);
 
     Serial.println(
-        "Monster Buddy Booted");
+        "DeskBuddy Booted");
 
     displayManager.begin();
 
@@ -154,7 +154,7 @@ void setup()
         "=========================");
 
     connectivityManager.begin(
-        "Monster Buddy");
+        "DeskBuddy");
 
     resetManager.begin();
 }
@@ -271,23 +271,23 @@ void loop()
     }
 
     // ----------------------------------
-    // Monster State Sync
+    // DeskBuddy State Sync
     // ----------------------------------
 
-    monsterState.currentEmotion =
+    deskBuddyState.currentEmotion =
         emotionManager
             .getCurrentEmotion();
 
-    monsterState.happiness =
+    deskBuddyState.happiness =
         moodSystem.getHappiness();
 
-    monsterState.energy =
+    deskBuddyState.energy =
         moodSystem.getEnergy();
 
-    monsterState.sleepiness =
+    deskBuddyState.sleepiness =
         moodSystem.getSleepiness();
 
-    monsterState.frustration =
+    deskBuddyState.frustration =
         moodSystem.getFrustration();
 
     // ----------------------------------
@@ -295,18 +295,18 @@ void loop()
     // ----------------------------------
 
     if (
-        monsterState.displayMode ==
+        deskBuddyState.displayMode ==
             DisplayMode::TIME ||
 
-        monsterState.displayMode ==
+        deskBuddyState.displayMode ==
             DisplayMode::WEATHER)
     {
         if (millis() -
-                monsterState
+                deskBuddyState
                     .displayModeStartTime >=
             5000)
         {
-            monsterState.displayMode =
+            deskBuddyState.displayMode =
                 DisplayMode::FACE;
         }
     }
@@ -327,7 +327,7 @@ void loop()
 
         connectivityManager
             .updateState(
-                monsterState);
+                deskBuddyState);
     }
 
     // --------------------------------------------------
@@ -490,7 +490,7 @@ void loop()
 
     ledManager.setState(
         emotionManager.getCurrentEmotion(),
-        monsterState.displayMode,
+        deskBuddyState.displayMode,
         notificationManager.hasActiveNotification(),
         notificationManager.getNotificationType());
 
@@ -512,7 +512,7 @@ void loop()
                 .getNotificationType());
     }
     else if (
-        monsterState.displayMode ==
+        deskBuddyState.displayMode ==
         DisplayMode::TIME)
     {
         timeRenderer.draw(
@@ -523,7 +523,7 @@ void loop()
                 .getDateString());
     }
     else if (
-        monsterState.displayMode ==
+        deskBuddyState.displayMode ==
         DisplayMode::WEATHER)
     {
         weatherRenderer.draw(

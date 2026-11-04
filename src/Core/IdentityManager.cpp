@@ -18,7 +18,7 @@ bool IdentityManager::begin()
 
     if (deviceName.isEmpty())
     {
-        deviceName = "MonsterBuddy_" + uniqueID;
+        deviceName = "DeskBuddy_" + uniqueID;
 
         preferencesManager.saveDeviceName(deviceName);
     }

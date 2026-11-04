@@ -19,7 +19,7 @@
 //   Cancelled -- 25s expired without second press: back to Idle
 //
 // executeReset() clears both NVS namespaces used by this
-// project ("monster" for PreferencesManager, "buddy_mem"
+// project ("deskbuddy" for PreferencesManager, "buddy_mem"
 // for MemorySystem) then calls ESP.restart().
 
 namespace ResetPin

@@ -5,7 +5,7 @@
 //--------------------------------------------------
 // Server Callbacks
 //--------------------------------------------------
-void MonsterServerCallbacks::onDisconnect(
+void DeskBuddyServerCallbacks::onDisconnect(
     NimBLEServer *server,
     NimBLEConnInfo &connInfo,
     int reason)
@@ -193,7 +193,7 @@ bool BLEManager::begin(
         NimBLEDevice::createServer();
 
     m_server->setCallbacks(
-        new MonsterServerCallbacks());
+        new DeskBuddyServerCallbacks());
 
     m_service =
         m_server->createService(
@@ -341,7 +341,7 @@ void BLEManager::update()
 // --------------------------------------------------
 
 void BLEManager::updateState(
-    const MonsterState &state)
+    const DeskBuddyState &state)
 {
     String emotion =
         emotionToString(

@@ -5,7 +5,7 @@
 #include "Emotion/MoodSystem.h"
 #include "Emotion/EmotionManager.h"
 
-#include "Core/MonsterState.h"
+#include "Core/DeskBuddyState.h"
 
 #include "Connectivity/ConnectivityManager.h"
 
@@ -18,7 +18,7 @@ public:
     InteractionManager(
         MoodSystem& moodSystem,
         EmotionManager& emotionManager,
-        MonsterState& monsterState,
+        DeskBuddyState& deskBuddyState,
         ConnectivityManager& connectivityManager,
         HapticManager &hapticManager);
 
@@ -31,7 +31,7 @@ private:
 
     EmotionManager& m_emotionManager;
 
-    MonsterState& m_monsterState;
+    DeskBuddyState& m_deskBuddyState;
 
     ConnectivityManager& m_connectivityManager;
 

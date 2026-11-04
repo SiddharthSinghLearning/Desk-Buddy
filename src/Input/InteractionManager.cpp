@@ -3,12 +3,12 @@
 InteractionManager::InteractionManager(
     MoodSystem &moodSystem,
     EmotionManager &emotionManager,
-    MonsterState &monsterState,
+    DeskBuddyState &deskBuddyState,
     ConnectivityManager &connectivityManager,
     HapticManager &hapticManager)
     : m_moodSystem(moodSystem),
       m_emotionManager(emotionManager),
-      m_monsterState(monsterState),
+      m_deskBuddyState(deskBuddyState),
       m_connectivityManager(connectivityManager),
       m_hapticManager(hapticManager)
 {
@@ -63,10 +63,10 @@ void InteractionManager::handleGesture(
 
     case GestureType::QUAD_TAP:
 
-        m_monsterState.displayMode =
+        m_deskBuddyState.displayMode =
             DisplayMode::TIME;
 
-        m_monsterState.displayModeStartTime =
+        m_deskBuddyState.displayModeStartTime =
             millis();
 
         Serial.println(
@@ -76,10 +76,10 @@ void InteractionManager::handleGesture(
 
     case GestureType::PENTA_TAP:
 
-        m_monsterState.displayMode =
+        m_deskBuddyState.displayMode =
             DisplayMode::WEATHER;
 
-        m_monsterState.displayModeStartTime =
+        m_deskBuddyState.displayModeStartTime =
             millis();
 
         Serial.println(

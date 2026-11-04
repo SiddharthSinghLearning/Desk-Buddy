@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 #include "Emotion/EmotionManager.h"
-#include "Core/MonsterState.h"
+#include "Core/DeskBuddyState.h"
 #include "Notification/PhoneNotification.h"
 
 // --------------------------------------------------
@@ -108,7 +108,7 @@ struct LedState
 // --------------------------------------------------
 //
 // Mirrors the existing UI state (Emotion / DisplayMode /
-// NotificationType, all already owned by MonsterState,
+// NotificationType, all already owned by DeskBuddyState,
 // EmotionManager, and NotificationManager) onto the
 // physical LEDs. LEDManager does not read touch input,
 // does not own any UI state of its own, and does not

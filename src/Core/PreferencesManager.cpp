@@ -2,7 +2,7 @@
 
 bool PreferencesManager::begin()
 {
-    return preferences.begin("monster", false);
+    return preferences.begin("deskbuddy", false);
 }
 
 bool PreferencesManager::saveDeviceName(const String& name)

@@ -225,7 +225,7 @@ LedState LEDManager::stateForEmotion(Emotion emotion)
     case Emotion::ANGRY:
     {
         // Red blinking accent, whites dimmed steady
-        // underneath (not off) so the monster still reads
+        // underneath (not off) so the deskBuddy still reads
         // as "present", just upset.
         LedState s;
         s.layer1 = {LedPrimitive::SOLID, LedTarget::WHITES, 0, 35, 0};

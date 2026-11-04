@@ -9,7 +9,7 @@ enum class DisplayMode
     WEATHER
 };
 
-struct MonsterState
+struct DeskBuddyState
 {
     Emotion currentEmotion = Emotion::IDLE;
 

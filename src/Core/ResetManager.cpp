@@ -136,10 +136,10 @@ void ResetManager::executeReset()
     // Remove only the specific keys we own so other system
     // data (WiFi credentials etc.) is untouched.
 
-    // "monster" namespace -- PreferencesManager keys.
+    // "deskbuddy" namespace -- PreferencesManager keys.
     {
         Preferences prefs;
-        if (prefs.begin("monster", false))
+        if (prefs.begin("deskbuddy", false))
         {
             prefs.remove("device_name");
             prefs.end();

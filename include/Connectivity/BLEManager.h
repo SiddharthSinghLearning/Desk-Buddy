@@ -3,7 +3,7 @@
 #include <Arduino.h>
 #include <NimBLEDevice.h>
 
-#include "Core/MonsterState.h"
+#include "Core/DeskBuddyState.h"
 #include "Notification/PhoneNotification.h"
 #include "Connectivity/BLECommand.h"
 
@@ -18,7 +18,7 @@ public:
     void update();
 
     void updateState(
-        const MonsterState &state);
+        const DeskBuddyState &state);
 
     bool hasPendingNotification() const;
 
@@ -39,7 +39,7 @@ private:
     NimBLECharacteristic *m_sleepinessCharacteristic;
     NimBLECharacteristic *m_frustrationCharacteristic;
 
-    // Phone -> Monster
+    // Phone -> DeskBuddy
     NimBLECharacteristic *m_notificationInputCharacteristic;
 
     NotificationType m_pendingNotification;
@@ -56,7 +56,7 @@ private:
     int m_lastFrustration;
 };
 
-class MonsterServerCallbacks
+class DeskBuddyServerCallbacks
     : public NimBLEServerCallbacks
 {
 public:
